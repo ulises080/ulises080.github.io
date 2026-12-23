@@ -1,9 +1,10 @@
+cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ulises Pérez Carpio | Portafolio de IA & Visión por Computadora</title>
+  <title>Ulises Pérez Carpio | Senior Product Manager · AI Builder</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -36,7 +37,7 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
     h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .bio { font-size: 1.15rem; color: var(--text-muted); max-width: 720px; margin-bottom: 28px; }
+    .bio { font-size: 1.15rem; color: var(--text-muted); max-width: 760px; margin-bottom: 28px; }
     .social-links, .project-actions { display: flex; gap: 14px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -49,6 +50,34 @@
     .btn-outline:hover { background-color: var(--surface); border-color: var(--text-muted); }
     section { padding: 60px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.65rem; margin-bottom: 28px; }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .impact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .impact-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .impact-company {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .impact-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .impact-desc { font-size: 0.93rem; color: var(--text-muted); }
+
     .project-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -58,8 +87,15 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .project-title { font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
-    .project-desc { color: var(--text-muted); margin-bottom: 20px; }
+    .project-title { font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    .project-details {
+      list-style: none;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
+    .project-details li { color: var(--text-muted); font-size: 0.98rem; }
+    .project-details strong { color: var(--text); }
     .metrics-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px; margin-bottom: 22px;
@@ -77,38 +113,78 @@
       background-color: var(--badge-bg); color: var(--accent);
       font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px;
     }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
     .skill-group {
       background-color: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px;
+      border-radius: 12px; padding: 22px;
     }
     .skill-group h3 { font-size: 1rem; color: var(--accent); margin-bottom: 10px; }
-    .skill-group p { font-size: 0.92rem; color: var(--text-muted); }
+    .skill-group p { font-size: 0.93rem; color: var(--text-muted); }
     footer { padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="tag-role">AI &amp; Computer Vision Engineer</span>
+      <span class="tag-role">Senior Product Manager · AI Builder</span>
       <h1>Ulises Pérez Carpio</h1>
       <p class="bio">
-        Especialista en desarrollo de soluciones de Inteligencia Artificial, Visión por Computadora y Procesamiento de Lenguaje Natural. Enfocado en transformar modelos de Deep Learning en aplicaciones interactivas listas para producción.
+        Llevo productos con IA del problema de negocio al prototipo funcional. Más de 7 años en producto y negocio en Walmart y Santander, base en ingeniería de software y maestría en IA Aplicada en curso.
       </p>
       <div class="social-links">
-        <!--<a href="https://github.com" target="_blank" class="btn btn-primary">GitHub (@ulises080)</a>-->
-        <a href="https://www.linkedin.com/in/ulisesperezcarpio" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="cv-ulises-perez.pdf" download class="btn btn-primary">Descargar CV</a>
+        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub (@ulises080)</a>
+        <a href="https://linkedin.com" target="_blank" class="btn btn-outline">LinkedIn</a>
         <a href="mailto:ulises.crp@gmail.com" class="btn btn-outline">Contacto</a>
       </div>
     </header>
 
+    <section id="impacto">
+      <h2>Impacto en Producto</h2>
+      <div class="impact-grid">
+        <article class="impact-card">
+          <div>
+            <div class="impact-company">Walmart</div>
+            <h3 class="impact-title">Smart Receiving</h3>
+            <p class="impact-desc">
+              Recibir mercancía tomaba 8 horas. Lideré una solución que integra varias APIs de inventario y facturas y lo redujo a <strong>1.5 horas (-81%)</strong>, desplegada en <strong>500 tiendas y 5 centros de distribución</strong>.
+            </p>
+          </div>
+        </article>
+
+        <article class="impact-card">
+          <div>
+            <div class="impact-company">Walmart</div>
+            <h3 class="impact-title">RFID en Autoservicio</h3>
+            <p class="impact-desc">
+              Gestioné roadmap y backlog de punta a punta: <strong>+300% de productividad</strong>, <strong>+45% de precisión de inventario</strong> y <strong>+1% en ventas</strong>. Definí la estrategia de expansión a 5 años.
+            </p>
+          </div>
+        </article>
+
+        <article class="impact-card">
+          <div>
+            <div class="impact-company">Santander</div>
+            <h3 class="impact-title">Retención de Clientes</h3>
+            <p class="impact-desc">
+              Rediseñé el proceso operativo y la experiencia de clientes retenidos, logrando que la aplicación de beneficios pasara de <strong>30 días a 7 días</strong>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="proyectos">
-      <h2>Proyectos Destacados</h2>
+      <h2>Proyectos de IA</h2>
       <article class="project-card">
-        <h3 class="project-title">Buscador y Recomendador Visual de Moda (ResNet-50)</h3>
-        <p class="project-desc">
-          Sistema de recuperación de productos por similitud visual construido mediante <em>Transfer Learning</em>. Extrae embeddings densos de 2,048 dimensiones normalizados (L2) a partir de fotografías de prendas y accesorios para encontrar artículos equivalentes en tiempo real mediante similitud del coseno.
-        </p>
+        <h3 class="project-title">Recomendador Visual de Moda</h3>
+        <ul class="project-details">
+          <li><strong>Problema:</strong> Es difícil describir con palabras exactas el corte, textura o estilo de la prenda que buscas.</li>
+          <li><strong>Solución:</strong> Subes o eliges una fotografía y el sistema encuentra artículos visualmente similares al instante.</li>
+          <li><strong>Cómo funciona:</strong> Extracción de embeddings de 2,048 dimensiones con ResNet-50 (<em>transfer learning</em>), normalización L2 y búsqueda por similitud del coseno sobre 44,441 productos.</li>
+          <li><strong>Valor de negocio:</strong> Base escalable para recomendaciones tipo <em>"completa tu búsqueda"</em> o sugerencia automática de sustitutos cuando un artículo no tiene stock.</li>
+        </ul>
         <div class="metrics-grid">
           <div class="metric-box">
             <div class="metric-value">44,441</div>
@@ -116,11 +192,11 @@
           </div>
           <div class="metric-box">
             <div class="metric-value">2,048-D</div>
-            <div class="metric-label">Embeddings visuales (ResNet-50)</div>
+            <div class="metric-label">Embeddings (ResNet-50)</div>
           </div>
           <div class="metric-box">
             <div class="metric-value">&lt; 15 ms</div>
-            <div class="metric-label">Latencia de búsqueda</div>
+            <div class="metric-label">Búsqueda vectorial (coseno)</div>
           </div>
         </div>
         <div class="tech-stack">
@@ -129,36 +205,24 @@
           <span class="tech-pill">ResNet-50</span>
           <span class="tech-pill">Scikit-learn</span>
           <span class="tech-pill">Streamlit</span>
-          <span class="tech-pill">Computer Vision</span>
         </div>
         <div class="project-actions">
-          <a href="https://recomendadorcv-ulisesperez.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
+          <a href="https://streamlit.app" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
           <a href="https://github.com" target="_blank" class="btn btn-outline">Código en GitHub</a>
         </div>
       </article>
     </section>
 
     <section id="habilidades">
-      <h2>Stack Tecnológico</h2>
+      <h2>Habilidades</h2>
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>Visión por Computadora</h3>
-          <p>ResNet, VGG, Inception, YOLO, Albumentations, OpenCV, Extracción de Embeddings y Búsqueda Visual.</p>
+          <h3>Producto</h3>
+          <p>Discovery, roadmap, priorización, PRDs, métricas de negocio y gestión de stakeholders.</p>
         </div>
         <div class="skill-group">
-          <h3>Deep Learning &amp; NLP</h3>
-          <p>PyTorch, TensorFlow/Keras, Hugging Face Transformers, LSTM, TF-IDF y modelos de clasificación.</p>
+          <h3>Inteligencia Artificial</h3>
+          <p>Visión por computadora, embeddings, PyTorch, agentes de IA y Claude Code.</p>
         </div>
         <div class="skill-group">
-          <h3>Datos &amp; Despliegue</h3>
-          <p>Python, NumPy, Pandas, Scikit-learn, Matplotlib, Streamlit, Jupyter Notebooks y Git/GitHub.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p>© 2026 Ulises Pérez · Alojado en GitHub Pages</p>
-    </footer>
-  </div>
-</body>
-</html>
+          <h3>Datos y Despliegue</h3>
