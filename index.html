@@ -6,45 +6,118 @@
   <title>Ulises Pérez Carpio | Senior Product Manager · AI Builder</title>
   <style>
     :root {
-      --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --text-muted: #94a3b8;
-      --accent: #38bdf8; --accent-hover: #0284c7; --border: #334155;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
       --badge-bg: rgba(56, 189, 248, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
     .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
     header { padding: 80px 0 60px; border-bottom: 1px solid var(--border); }
-    .tag-role { display: inline-block; background: var(--badge-bg); color: var(--accent); font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-role {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
     h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
     .bio { font-size: 1.15rem; color: var(--text-muted); max-width: 760px; margin-bottom: 28px; }
     .social-links, .project-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600;
+      font-size: 0.95rem; text-decoration: none; transition: all 0.2s ease;
+    }
     .btn-primary { background-color: var(--accent); color: #0f172a; }
     .btn-primary:hover { background-color: var(--accent-hover); color: #ffffff; }
     .btn-outline { background-color: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { background-color: var(--surface); border-color: var(--text-muted); }
     section { padding: 60px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.65rem; margin-bottom: 28px; }
-    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .impact-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: transform 0.2s ease, border-color 0.2s ease; }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .impact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
     .impact-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .impact-company { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 6px; }
+    .impact-company {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
     .impact-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
     .impact-desc { font-size: 0.93rem; color: var(--text-muted); }
-    .project-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-bottom: 28px; transition: transform 0.2s ease, border-color 0.2s ease; }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
     .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
     .project-title { font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
-    .project-details { list-style: none; margin-bottom: 24px; display: grid; gap: 10px; }
+    .project-details {
+      list-style: none;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+    }
     .project-details li { color: var(--text-muted); font-size: 0.98rem; }
     .project-details strong { color: var(--text); }
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .metric-box { background-color: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-bottom: 22px;
+    }
+    .metric-box {
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
     .metric-value { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
     .metric-label { font-size: 0.8rem; color: var(--text-muted); }
     .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .tech-pill { background-color: var(--badge-bg); color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; }
+    .tech-pill {
+      background-color: var(--badge-bg); color: var(--accent);
+      font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 6px;
+    }
+
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .skill-group { background-color: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .skill-group {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
     .skill-group h3 { font-size: 1rem; color: var(--accent); margin-bottom: 10px; }
     .skill-group p { font-size: 0.93rem; color: var(--text-muted); }
     footer { padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
@@ -55,11 +128,13 @@
     <header>
       <span class="tag-role">Senior Product Manager · AI Builder</span>
       <h1>Ulises Pérez Carpio</h1>
-      <p class="bio">Llevo productos con IA del problema de negocio al prototipo funcional. Más de 7 años en producto y negocio en Walmart y Santander, base en ingeniería de software y maestría en IA Aplicada en curso.</p>
+      <p class="bio">
+        Llevo productos con IA del problema de negocio al prototipo funcional. Más de 7 años en producto y negocio en Walmart y Santander, base en ingeniería de software y maestría en IA Aplicada en curso.
+      </p>
       <div class="social-links">
         <a href="cv-ulises-perez.pdf" download class="btn btn-primary">Descargar CV</a>
         <a href="https://github.com/ulises080" target="_blank" class="btn btn-outline">GitHub (@ulises080)</a>
-        <a href="https://www.linkedin.com/in/ulisesperezcarpio" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/ulisesperezcarpio/" target="_blank" class="btn btn-outline">LinkedIn</a>
         <a href="mailto:ulises.crp@gmail.com" class="btn btn-outline">Contacto</a>
       </div>
     </header>
@@ -68,52 +143,64 @@
       <h2>Impacto en Producto</h2>
       <div class="impact-grid">
         <article class="impact-card">
-          <div class="impact-company">Walmart</div>
-          <h3 class="impact-title">Smart Receiving</h3>
-          <p class="impact-desc">Recibir mercancía tomaba 8 horas. Lideré una solución que integra varias APIs de inventario y facturas y lo redujo a <strong>1.5 horas (-81%)</strong>, desplegada en <strong>500 tiendas y 5 centros de distribución</strong>.</p>
+          <div>
+            <div class="impact-company">Walmart</div>
+            <h3 class="impact-title">Smart Receiving</h3>
+            <p class="impact-desc">
+              Recibir mercancía tomaba 8 horas. Lideré una solución que integra varias APIs de inventario y facturas y lo redujo a <strong>1.5 horas (-81%)</strong>, desplegada en <strong>500 tiendas y 5 centros de distribución</strong>.
+            </p>
+          </div>
         </article>
+
         <article class="impact-card">
-          <div class="impact-company">Walmart</div>
-          <h3 class="impact-title">RFID en Autoservicio</h3>
-          <p class="impact-desc">Gestioné roadmap y backlog de punta a punta: <strong>+300% de productividad</strong>, <strong>+45% de precisión de inventario</strong> y <strong>+1% en ventas</strong>. Definí la estrategia de expansión a 5 años.</p>
+          <div>
+            <div class="impact-company">Walmart</div>
+            <h3 class="impact-title">RFID en Autoservicio</h3>
+            <p class="impact-desc">
+              Gestioné roadmap y backlog de punta a punta: <strong>+300% de productividad</strong>, <strong>+45% de precisión de inventario</strong> y <strong>+1% en ventas</strong>. Definí la estrategia de expansión a 5 años.
+            </p>
+          </div>
         </article>
+
         <article class="impact-card">
-          <div class="impact-company">Santander</div>
-          <h3 class="impact-title">Retención de Clientes</h3>
-          <p class="impact-desc">Rediseñé el proceso operativo y la experiencia de clientes retenidos, logrando que la aplicación de beneficios pasara de <strong>30 días a 7 días</strong>.</p>
+          <div>
+            <div class="impact-company">Santander</div>
+            <h3 class="impact-title">Retención de Clientes</h3>
+            <p class="impact-desc">
+              Rediseñé el proceso operativo y la experiencia de clientes retenidos, logrando que la aplicación de beneficios pasara de <strong>30 días a 7 días</strong>.
+            </p>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="proyectos">
       <h2>Proyectos de IA</h2>
-
       <article class="project-card">
-        <div class="project-tag">NLP · RAG · Product Discovery</div>
-        <h3 class="project-title">Copiloto RAG de Voz del Cliente y PRDs</h3>
-        <ul class="project-details">
-          <li><strong>Problema:</strong> Analizar miles de reseñas toma semanas de discovery y retrasa definir requerimientos claros.</li>
-          <li><strong>Solución:</strong> Portal bilingüe (ES/EN) que sintetiza dolores con citas reales y genera PRDs con historias Gherkin y matriz RICE.</li>
-          <li><strong>Arquitectura:</strong> Embeddings de 384 dimensiones (MiniLM), búsqueda por coseno y síntesis con LLM vía Groq con control de sesión.</li>
-          <li><strong>Impacto:</strong> Acelera la investigación de usuarios en consumo masivo y respalda decisiones de backlog con datos.</li>
-        </ul>
-        <div class="metrics-grid">
-          <div class="metric-box"><div class="metric-value">5,000</div><div class="metric-label">Reseñas indexadas</div></div>
-          <div class="metric-box"><div class="metric-value">ES / EN</div><div class="metric-label">Salida bilingüe</div></div>
-          <div class="metric-box"><div class="metric-value">RICE + Gherkin</div><div class="metric-label">PRDs accionables</div></div>
-        </div>
-        <div class="tech-stack">
-          <span class="tech-pill">Python</span>
-          <span class="tech-pill">Sentence-Transformers</span>
-          <span class="tech-pill">RAG</span>
-          <span class="tech-pill">Groq API</span>
-          <span class="tech-pill">Streamlit</span>
-        </div>
-        <div class="project-actions">
-          <a href="https://copiloto-rag-prd.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
-          <a href="https://github.com/ulises080/copiloto-rag-prd" target="_blank" class="btn btn-outline">Código en GitHub</a>
-        </div>
-      </article>
+  <h3 class="project-title">Copiloto RAG de Voz del Cliente y PRDs</h3>
+  <ul class="project-details">
+    <li><strong>Problema:</strong> Analizar miles de reseñas toma semanas de discovery y retrasa definir requerimientos claros.</li>
+    <li><strong>Solución:</strong> Portal bilingüe (ES/EN) que sintetiza dolores con citas reales y genera PRDs con historias Gherkin y matriz RICE.</li>
+    <li><strong>Cómo funciona:</strong> Embeddings de 384 dimensiones (MiniLM), búsqueda por similitud del coseno sobre 5,000 reseñas y síntesis con LLM vía Groq con control de sesión.</li>
+    <li><strong>Valor de negocio:</strong> Acelera la investigación de usuarios en consumo masivo y respalda decisiones de backlog con evidencia.</li>
+  </ul>
+  <div class="metrics-grid">
+    <div class="metric-box"><div class="metric-value">5,000</div><div class="metric-label">Reseñas indexadas</div></div>
+    <div class="metric-box"><div class="metric-value">ES / EN</div><div class="metric-label">Salida bilingüe</div></div>
+    <div class="metric-box"><div class="metric-value">RICE + Gherkin</div><div class="metric-label">PRDs accionables</div></div>
+  </div>
+  <div class="tech-stack">
+    <span class="tech-pill">Python</span>
+    <span class="tech-pill">Sentence-Transformers</span>
+    <span class="tech-pill">RAG</span>
+    <span class="tech-pill">Groq API</span>
+    <span class="tech-pill">Streamlit</span>
+  </div>
+  <div class="project-actions">
+    <a href="https://streamlit.app" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
+    <a href="https://github.com" target="_blank" class="btn btn-outline">Código en GitHub</a>
+  </div>
+</article>
 
       <article class="project-card">
         <h3 class="project-title">Recomendador Visual de Moda</h3>
@@ -124,9 +211,18 @@
           <li><strong>Valor de negocio:</strong> Base escalable para recomendaciones tipo <em>"completa tu búsqueda"</em> o sugerencia automática de sustitutos cuando un artículo no tiene stock.</li>
         </ul>
         <div class="metrics-grid">
-          <div class="metric-box"><div class="metric-value">44,441</div><div class="metric-label">Productos indexados</div></div>
-          <div class="metric-box"><div class="metric-value">2,048-D</div><div class="metric-label">Embeddings (ResNet-50)</div></div>
-          <div class="metric-box"><div class="metric-value">&lt; 15 ms</div><div class="metric-label">Búsqueda vectorial (coseno)</div></div>
+          <div class="metric-box">
+            <div class="metric-value">44,441</div>
+            <div class="metric-label">Productos indexados</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">2,048-D</div>
+            <div class="metric-label">Embeddings (ResNet-50)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-value">&lt; 15 ms</div>
+            <div class="metric-label">Búsqueda vectorial (coseno)</div>
+          </div>
         </div>
         <div class="tech-stack">
           <span class="tech-pill">Python</span>
@@ -137,7 +233,7 @@
         </div>
         <div class="project-actions">
           <a href="https://recomendadorcv-ulisesperez.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
-          <a href="https://github.com/ulises080" target="_blank" class="btn btn-outline">Código en GitHub</a>
+          <a href="https://github.com" target="_blank" class="btn btn-outline">Código en GitHub</a>
         </div>
       </article>
     </section>
@@ -151,18 +247,11 @@
         </div>
         <div class="skill-group">
           <h3>Inteligencia Artificial</h3>
-          <p>Visión por computadora, NLP, RAG, embeddings, PyTorch, agentes de IA y Claude Code.</p>
+          <p>NLP, RAG, Visión por computadora, embeddings, PyTorch, agentes de IA y Claude Code.</p>
         </div>
         <div class="skill-group">
           <h3>Datos y Despliegue</h3>
-          <p>Python, SQL, Tableau, GCP, Streamlit y GitHub.</p>
+          <p>Extracción y procesamiento de datos, entrenamiento de modelos, despliegue en producción y monitoreo de métricas.</p>
         </div>
       </div>
     </section>
-
-    <footer>
-      <p>© 2026 Ulises Pérez Carpio · Senior Product Manager &amp; AI Builder</p>
-    </footer>
-  </div>
-</body>
-</html>
