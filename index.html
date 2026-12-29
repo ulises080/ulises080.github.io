@@ -121,32 +121,44 @@
     .skill-group h3 { font-size: 1rem; color: var(--accent); margin-bottom: 10px; }
     .skill-group p { font-size: 0.93rem; color: var(--text-muted); }
     footer { padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+    .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 24px; }
+    .lang-switch button {
+      font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      padding: 4px 12px; border-radius: 6px; background: transparent;
+      color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .lang-switch button[aria-pressed="true"] { background: var(--badge-bg); color: var(--accent); border-color: var(--accent); }
+    header { padding-top: 32px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
+      <nav class="lang-switch" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" lang="es" aria-pressed="true">Español</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      </nav>
       <span class="tag-role">Senior Product Manager · AI Builder</span>
       <h1>Ulises Pérez Carpio</h1>
-      <p class="bio">
+      <p class="bio" data-en="I take AI products from business problem to working prototype. 7+ years in product and business roles at Walmart and Santander, a software engineering background and a master’s in Applied AI in progress.">
         Llevo productos con IA del problema de negocio al prototipo funcional. Más de 7 años en producto y negocio en Walmart y Santander, base en ingeniería de software y maestría en IA Aplicada en curso.
       </p>
       <div class="social-links">
-        <a href="cv-ulises-perez.pdf" download class="btn btn-primary">Descargar CV</a>
+        <a href="cv-ulises-perez.pdf" data-href-en="cv-ulises-perez-en.pdf" download class="btn btn-primary" data-en="Download résumé">Descargar CV</a>
         <a href="https://github.com/ulises080" target="_blank" class="btn btn-outline">GitHub (@ulises080)</a>
         <a href="https://www.linkedin.com/in/ulisesperezcarpio/" target="_blank" class="btn btn-outline">LinkedIn</a>
-        <a href="mailto:ulises.crp@gmail.com" class="btn btn-outline">Contacto</a>
+        <a href="mailto:ulises.crp@gmail.com" class="btn btn-outline" data-en="Contact">Contacto</a>
       </div>
     </header>
 
     <section id="impacto">
-      <h2>Impacto en Producto</h2>
+      <h2 data-en="Product impact">Impacto en Producto</h2>
       <div class="impact-grid">
         <article class="impact-card">
           <div>
             <div class="impact-company">Walmart</div>
             <h3 class="impact-title">Smart Receiving</h3>
-            <p class="impact-desc">
+            <p class="impact-desc" data-en="Receiving merchandise took 8 hours. I led a solution that integrates several inventory and invoice APIs and cut it to &lt;strong&gt;1.5 hours (-81%)&lt;/strong&gt;, rolled out to &lt;strong&gt;500 stores and 5 distribution centers&lt;/strong&gt;.">
               Recibir mercancía tomaba 8 horas. Lideré una solución que integra varias APIs de inventario y facturas y lo redujo a <strong>1.5 horas (-81%)</strong>, desplegada en <strong>500 tiendas y 5 centros de distribución</strong>.
             </p>
           </div>
@@ -155,8 +167,8 @@
         <article class="impact-card">
           <div>
             <div class="impact-company">Walmart</div>
-            <h3 class="impact-title">RFID en Autoservicio</h3>
-            <p class="impact-desc">
+            <h3 class="impact-title" data-en="Self-service RFID">RFID en Autoservicio</h3>
+            <p class="impact-desc" data-en="I owned the roadmap and backlog end to end: &lt;strong&gt;+300% productivity&lt;/strong&gt;, &lt;strong&gt;+45% inventory accuracy&lt;/strong&gt; and &lt;strong&gt;+1% sales&lt;/strong&gt;. I defined the 5-year expansion strategy.">
               Gestioné roadmap y backlog de punta a punta: <strong>+300% de productividad</strong>, <strong>+45% de precisión de inventario</strong> y <strong>+1% en ventas</strong>. Definí la estrategia de expansión a 5 años.
             </p>
           </div>
@@ -165,8 +177,8 @@
         <article class="impact-card">
           <div>
             <div class="impact-company">Santander</div>
-            <h3 class="impact-title">Retención de Clientes</h3>
-            <p class="impact-desc">
+            <h3 class="impact-title" data-en="Customer retention">Retención de Clientes</h3>
+            <p class="impact-desc" data-en="I redesigned the operating process and experience for retained customers, cutting the time to apply benefits from &lt;strong&gt;30 days to 7 days&lt;/strong&gt;.">
               Rediseñé el proceso operativo y la experiencia de clientes retenidos, logrando que la aplicación de beneficios pasara de <strong>30 días a 7 días</strong>.
             </p>
           </div>
@@ -175,19 +187,19 @@
     </section>
 
     <section id="proyectos">
-      <h2>Proyectos de IA</h2>
+      <h2 data-en="AI projects">Proyectos de IA</h2>
 <article class="project-card">
-  <h3 class="project-title">Copiloto RAG de Voz del Cliente y PRDs</h3>
+  <h3 class="project-title" data-en="Voice of Customer and PRD RAG Copilot">Copiloto RAG de Voz del Cliente y PRDs</h3>
   <ul class="project-details">
-    <li><strong>Problema:</strong> Analizar miles de reseñas toma semanas de discovery y retrasa definir requerimientos claros.</li>
-    <li><strong>Solución:</strong> Portal bilingüe (ES/EN) que sintetiza dolores con citas reales y genera PRDs con historias Gherkin y matriz RICE.</li>
-    <li><strong>Cómo funciona:</strong> Embeddings de 384 dimensiones (MiniLM), búsqueda por similitud del coseno sobre 5,000 reseñas y síntesis con LLM vía Groq con control de sesión.</li>
-    <li><strong>Valor de negocio:</strong> Acelera la investigación de usuarios en consumo masivo y respalda decisiones de backlog con evidencia.</li>
+    <li data-en="&lt;strong&gt;Problem:&lt;/strong&gt; Analyzing thousands of reviews takes weeks of discovery and delays clear requirements."><strong>Problema:</strong> Analizar miles de reseñas toma semanas de discovery y retrasa definir requerimientos claros.</li>
+    <li data-en="&lt;strong&gt;Solution:&lt;/strong&gt; A bilingual (ES/EN) portal that summarizes pain points with real quotes and generates PRDs with Gherkin stories and a RICE matrix."><strong>Solución:</strong> Portal bilingüe (ES/EN) que sintetiza dolores con citas reales y genera PRDs con historias Gherkin y matriz RICE.</li>
+    <li data-en="&lt;strong&gt;How it works:&lt;/strong&gt; 384-dimension embeddings (MiniLM), cosine similarity search over 5,000 reviews and LLM synthesis through Groq with session control."><strong>Cómo funciona:</strong> Embeddings de 384 dimensiones (MiniLM), búsqueda por similitud del coseno sobre 5,000 reseñas y síntesis con LLM vía Groq con control de sesión.</li>
+    <li data-en="&lt;strong&gt;Business value:&lt;/strong&gt; Speeds up user research in consumer goods and backs backlog decisions with evidence."><strong>Valor de negocio:</strong> Acelera la investigación de usuarios en consumo masivo y respalda decisiones de backlog con evidencia.</li>
   </ul>
   <div class="metrics-grid">
-    <div class="metric-box"><div class="metric-value">5,000</div><div class="metric-label">Reseñas indexadas</div></div>
-    <div class="metric-box"><div class="metric-value">ES / EN</div><div class="metric-label">Salida bilingüe</div></div>
-    <div class="metric-box"><div class="metric-value">RICE + Gherkin</div><div class="metric-label">PRDs accionables</div></div>
+    <div class="metric-box"><div class="metric-value">5,000</div><div class="metric-label" data-en="Reviews indexed">Reseñas indexadas</div></div>
+    <div class="metric-box"><div class="metric-value">ES / EN</div><div class="metric-label" data-en="Bilingual output">Salida bilingüe</div></div>
+    <div class="metric-box"><div class="metric-value">RICE + Gherkin</div><div class="metric-label" data-en="Actionable PRDs">PRDs accionables</div></div>
   </div>
   <div class="tech-stack">
     <span class="tech-pill">Python</span>
@@ -197,24 +209,24 @@
     <span class="tech-pill">Streamlit</span>
   </div>
   <div class="project-actions">
-    <a href="https://copiloto-rag-prd.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
-    <a href="https://github.com/ulises080/copiloto-rag-prd" target="_blank" class="btn btn-outline">Código en GitHub</a>
+    <a href="https://copiloto-rag-prd.streamlit.app/" target="_blank" class="btn btn-primary" data-en="Try the live demo">Probar Demo en Vivo</a>
+    <a href="https://github.com/ulises080/copiloto-rag-prd" target="_blank" class="btn btn-outline" data-en="Code on GitHub">Código en GitHub</a>
   </div>
 </article>
       
 
       <article class="project-card">
-        <h3 class="project-title">Recomendador Visual de Moda</h3>
+        <h3 class="project-title" data-en="Visual Fashion Recommender">Recomendador Visual de Moda</h3>
         <ul class="project-details">
-          <li><strong>Problema:</strong> Es difícil describir con palabras exactas el corte, textura o estilo de la prenda que buscas.</li>
-          <li><strong>Solución:</strong> Subes o eliges una fotografía y el sistema encuentra artículos visualmente similares al instante.</li>
-          <li><strong>Cómo funciona:</strong> Extracción de embeddings de 2,048 dimensiones con ResNet-50 (<em>transfer learning</em>), normalización L2 y búsqueda por similitud del coseno sobre 44,441 productos.</li>
-          <li><strong>Valor de negocio:</strong> Base escalable para recomendaciones tipo <em>"completa tu búsqueda"</em> o sugerencia automática de sustitutos cuando un artículo no tiene stock.</li>
+          <li data-en="&lt;strong&gt;Problem:&lt;/strong&gt; It’s hard to describe in exact words the cut, texture or style of the garment you’re looking for."><strong>Problema:</strong> Es difícil describir con palabras exactas el corte, textura o estilo de la prenda que buscas.</li>
+          <li data-en="&lt;strong&gt;Solution:&lt;/strong&gt; Upload or pick a photo and the system instantly finds visually similar items."><strong>Solución:</strong> Subes o eliges una fotografía y el sistema encuentra artículos visualmente similares al instante.</li>
+          <li data-en="&lt;strong&gt;How it works:&lt;/strong&gt; 2,048-dimension embeddings extracted with ResNet-50 (&lt;em&gt;transfer learning&lt;/em&gt;), L2 normalization and cosine similarity search over 44,441 products."><strong>Cómo funciona:</strong> Extracción de embeddings de 2,048 dimensiones con ResNet-50 (<em>transfer learning</em>), normalización L2 y búsqueda por similitud del coseno sobre 44,441 productos.</li>
+          <li data-en="&lt;strong&gt;Business value:&lt;/strong&gt; A scalable base for &lt;em&gt;&quot;complete your search&quot;&lt;/em&gt; recommendations or automatic substitutes when an item is out of stock."><strong>Valor de negocio:</strong> Base escalable para recomendaciones tipo <em>"completa tu búsqueda"</em> o sugerencia automática de sustitutos cuando un artículo no tiene stock.</li>
         </ul>
         <div class="metrics-grid">
           <div class="metric-box">
             <div class="metric-value">44,441</div>
-            <div class="metric-label">Productos indexados</div>
+            <div class="metric-label" data-en="Products indexed">Productos indexados</div>
           </div>
           <div class="metric-box">
             <div class="metric-value">2,048-D</div>
@@ -222,7 +234,7 @@
           </div>
           <div class="metric-box">
             <div class="metric-value">&lt; 15 ms</div>
-            <div class="metric-label">Búsqueda vectorial (coseno)</div>
+            <div class="metric-label" data-en="Vector search (cosine)">Búsqueda vectorial (coseno)</div>
           </div>
         </div>
         <div class="tech-stack">
@@ -233,26 +245,62 @@
           <span class="tech-pill">Streamlit</span>
         </div>
         <div class="project-actions">
-          <a href="https://recomendadorcv-ulisesperez.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
-          <a href="https://github.com/ulises080/recomemdador_cv" target="_blank" class="btn btn-outline">Código en GitHub</a>
+          <a href="https://recomendadorcv-ulisesperez.streamlit.app/" target="_blank" class="btn btn-primary" data-en="Try the live demo">Probar Demo en Vivo</a>
+          <a href="https://github.com/ulises080/recomemdador_cv" target="_blank" class="btn btn-outline" data-en="Code on GitHub">Código en GitHub</a>
         </div>
       </article>
     </section>
 
     <section id="habilidades">
-      <h2>Habilidades</h2>
+      <h2 data-en="Skills">Habilidades</h2>
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>Producto</h3>
-          <p>Discovery, roadmap, priorización, PRDs, métricas de negocio y gestión de stakeholders.</p>
+          <h3 data-en="Product">Producto</h3>
+          <p data-en="Discovery, roadmap, prioritization, PRDs, business metrics and stakeholder management.">Discovery, roadmap, priorización, PRDs, métricas de negocio y gestión de stakeholders.</p>
         </div>
         <div class="skill-group">
-          <h3>Inteligencia Artificial</h3>
-          <p>NLP, RAG, Visión por computadora, embeddings, PyTorch, agentes de IA y Claude Code.</p>
+          <h3 data-en="Artificial Intelligence">Inteligencia Artificial</h3>
+          <p data-en="NLP, RAG, computer vision, embeddings, PyTorch, AI agents and Claude Code.">NLP, RAG, Visión por computadora, embeddings, PyTorch, agentes de IA y Claude Code.</p>
         </div>
         <div class="skill-group">
-          <h3>Datos y Despliegue</h3>
-          <p>Extracción y procesamiento de datos, entrenamiento de modelos, despliegue en producción y monitoreo de métricas.</p>
+          <h3 data-en="Data and deployment">Datos y Despliegue</h3>
+          <p data-en="Data extraction and processing, model training, production deployment and metrics monitoring.">Extracción y procesamiento de datos, entrenamiento de modelos, despliegue en producción y monitoreo de métricas.</p>
         </div>
       </div>
     </section>
+  </div>
+  <script>
+    (function () {
+      var nodes = document.querySelectorAll('[data-en]');
+      var links = document.querySelectorAll('[data-href-en]');
+      nodes.forEach(function (n) { n.dataset.es = n.innerHTML; });
+      links.forEach(function (a) { a.dataset.hrefEs = a.getAttribute('href'); });
+
+      function setLang(lang) {
+        document.documentElement.lang = lang;
+        nodes.forEach(function (n) { n.innerHTML = n.dataset[lang]; });
+        links.forEach(function (a) { a.setAttribute('href', lang === 'en' ? a.dataset.hrefEn : a.dataset.hrefEs); });
+        document.querySelectorAll('[data-lang]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+        });
+      }
+
+      document.querySelectorAll('[data-lang]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          setLang(b.dataset.lang);
+          try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+          var url = new URL(location.href);
+          url.searchParams.set('lang', b.dataset.lang);
+          history.replaceState(null, '', url);
+        });
+      });
+
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var lang = new URLSearchParams(location.search).get('lang') || saved ||
+                 (navigator.language.indexOf('es') === 0 ? 'es' : 'en');
+      setLang(lang === 'en' ? 'en' : 'es');
+    })();
+  </script>
+</body>
+</html>
