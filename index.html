@@ -58,8 +58,8 @@
       <p class="bio">Llevo productos con IA del problema de negocio al prototipo funcional. Más de 7 años en producto y negocio en Walmart y Santander, base en ingeniería de software y maestría en IA Aplicada en curso.</p>
       <div class="social-links">
         <a href="cv-ulises-perez.pdf" download class="btn btn-primary">Descargar CV</a>
-        <a href="https://github.com" target="_blank" class="btn btn-outline">GitHub (@ulises080)</a>
-        <a href="https://linkedin.com" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/ulises080" target="_blank" class="btn btn-outline">GitHub (@ulises080)</a>
+        <a href="https://www.linkedin.com/in/ulisesperezcarpio" target="_blank" class="btn btn-outline">LinkedIn</a>
         <a href="mailto:ulises.crp@gmail.com" class="btn btn-outline">Contacto</a>
       </div>
     </header>
@@ -87,6 +87,34 @@
 
     <section id="proyectos">
       <h2>Proyectos de IA</h2>
+
+      <article class="project-card">
+        <div class="project-tag">NLP · RAG · Product Discovery</div>
+        <h3 class="project-title">Copiloto RAG de Voz del Cliente y PRDs</h3>
+        <ul class="project-details">
+          <li><strong>Problema:</strong> Analizar miles de reseñas toma semanas de discovery y retrasa definir requerimientos claros.</li>
+          <li><strong>Solución:</strong> Portal bilingüe (ES/EN) que sintetiza dolores con citas reales y genera PRDs con historias Gherkin y matriz RICE.</li>
+          <li><strong>Arquitectura:</strong> Embeddings de 384 dimensiones (MiniLM), búsqueda por coseno y síntesis con LLM vía Groq con control de sesión.</li>
+          <li><strong>Impacto:</strong> Acelera la investigación de usuarios en consumo masivo y respalda decisiones de backlog con datos.</li>
+        </ul>
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-value">5,000</div><div class="metric-label">Reseñas indexadas</div></div>
+          <div class="metric-box"><div class="metric-value">ES / EN</div><div class="metric-label">Salida bilingüe</div></div>
+          <div class="metric-box"><div class="metric-value">RICE + Gherkin</div><div class="metric-label">PRDs accionables</div></div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Sentence-Transformers</span>
+          <span class="tech-pill">RAG</span>
+          <span class="tech-pill">Groq API</span>
+          <span class="tech-pill">Streamlit</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://copiloto-rag-prd.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
+          <a href="https://github.com/ulises080/copiloto-rag-prd" target="_blank" class="btn btn-outline">Código en GitHub</a>
+        </div>
+      </article>
+
       <article class="project-card">
         <h3 class="project-title">Recomendador Visual de Moda</h3>
         <ul class="project-details">
@@ -108,8 +136,8 @@
           <span class="tech-pill">Streamlit</span>
         </div>
         <div class="project-actions">
-          <a href="https://streamlit.app" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
-          <a href="https://github.com" target="_blank" class="btn btn-outline">Código en GitHub</a>
+          <a href="https://recomendadorcv-ulisesperez.streamlit.app/" target="_blank" class="btn btn-primary">Probar Demo en Vivo</a>
+          <a href="https://github.com/ulises080" target="_blank" class="btn btn-outline">Código en GitHub</a>
         </div>
       </article>
     </section>
@@ -123,7 +151,7 @@
         </div>
         <div class="skill-group">
           <h3>Inteligencia Artificial</h3>
-          <p>Visión por computadora, embeddings, PyTorch, agentes de IA y Claude Code.</p>
+          <p>Visión por computadora, NLP, RAG, embeddings, PyTorch, agentes de IA y Claude Code.</p>
         </div>
         <div class="skill-group">
           <h3>Datos y Despliegue</h3>
